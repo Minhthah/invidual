@@ -1,0 +1,237 @@
+/* ===============================
+   RESET
+================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   BODY – NỀN BẦU TRỜI SAO
+================================*/
+body {
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    color: #ecf0f1;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* ===============================
+   NỀN SAO RƠI
+================================*/
+.night {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transform: rotateZ(45deg);
+}
+
+.shooting_star {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(-45deg, rgb(30, 193, 214), rgba(197, 31, 31, 0));
+    border-radius: 999px;
+    filter: drop-shadow(0 0 4px rgb(10, 86, 192));
+    animation: tail 2s ease-in infinite, falling 2s linear infinite;
+    opacity: 0;
+}
+
+.shooting_star:nth-child(1) { top: 20%; left: 60%; animation-delay: 0s; }
+.shooting_star:nth-child(2) { top: 10%; left: 20%; animation-delay: 0.5s; }
+.shooting_star:nth-child(3) { top: 80%; left: 40%; animation-delay: 1s; }
+.shooting_star:nth-child(4) { top: 30%; left: 70%; animation-delay: 1.5s; }
+.shooting_star:nth-child(5) { top: 50%; left: 10%; animation-delay: 2s; }
+
+@keyframes tail {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    50%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes falling {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-500px, 500px, 0); }
+}
+
+/* ===============================
+   CONTAINER CV
+================================*/
+.container {
+    width: 80%;
+    max-width: 1100px;
+    background-color: rgba(6, 17, 28, 0.9); 
+    padding: 30px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    position: relative;
+}
+
+/* ===============================
+   AVATAR
+================================*/
+.avatar {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #c7c0b6;
+}
+
+/* ===============================
+   THÔNG TIN CÁ NHÂN
+================================*/
+.name {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.name h1 {
+    font-size: 2.5em;
+    color: #aacded;
+    margin-bottom: 10px;
+}
+
+.specialize {
+    font-size: 1.2em;
+    color: #dddddd;
+    margin-bottom: 15px;
+}
+
+.contact {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+.contact li {
+    font-size: 1.1em;
+    margin: 5px 0;
+    color: #bdc3c7;
+}
+
+.contact li span {
+    font-weight: bold;
+    color: #e4e3e1;
+}
+
+/* ===============================
+   PHẦN TIÊU ĐỀ BLOCK
+================================*/
+.intro, .education, .experience, .skills,
+.certifications, .activities, .languages {
+    margin-bottom: 30px;
+}
+
+.intro h2, .education h2, .experience h2, 
+.skills h2, .certifications h2, 
+.activities h2, .languages h2 {
+    color: #f7f7f7;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #ffffff;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* ===============================
+   NỘI DUNG MỤC
+================================*/
+.intro p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #bdc3c7;
+}
+
+/* Danh sách trong các mục */
+.education ul, .experience .des ul,
+.skills ul, .certifications ul,
+.activities ul, .languages ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.education ul li,
+.skills ul li,
+.certifications ul li,
+.activities ul li,
+.languages ul li {
+    font-size: 1.1em;
+    color: #bdc3c7;
+    margin-bottom: 10px;
+}
+
+/* ===============================
+   MỤC KINH NGHIỆM
+================================*/
+.item {
+    margin-bottom: 25px;
+}
+
+.item h4 {
+    font-size: 1.3em;
+    color: #fcfbfa;
+    margin-bottom: 5px;
+}
+
+.time {
+    font-size: 1em;
+    color: #0de6f6;
+}
+
+.des ul li {
+    margin-bottom: 5px;
+}
+
+/* ===============================
+   HIỆU ỨNG HOVER
+================================*/
+h1, h2 {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+h1:hover, h2:hover {
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.item, .skills ul li, .contact li {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item:hover, .skills ul li:hover, .contact li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(34, 39, 42, 0.3);
+}
+
+/* ===============================
+   LINK
+================================*/
+a {
+    color: #0a9fe4;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #fff;
+    text-decoration: underline;
+}

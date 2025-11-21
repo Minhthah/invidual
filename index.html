@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Võ Văn Minh Thạnh - Single-Page Cyber Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+/* ----- VARIABLES & RESET ----- */
+:root {
+    --color-primary: #11ffff; /* Cyan/Aqua Neon */
+    --color-secondary: #0fb5f1b9; /* Blue Neon */
+    --color-text: #bdc3c7;
+    --color-highlight: #f39c12; /* Accent Orange */
+    --bg-dark: #090a0f;
+    --bg-light-dark: rgba(10,15,25,0.85);
+    --font-header: 'Orbitron', sans-serif;
+}
+* {margin:0; padding:0; box-sizing:border-box;}
+html { scroll-behavior: smooth; } /* Cho hiệu ứng cuộn mượt */
+body {
+    font-family: var(--font-header);
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, var(--bg-dark) 100%);
+    color: var(--color-text);
+    overflow-x: hidden; /* Tránh cuộn ngang */
+    min-height: 100vh;
+}
+
+/* ------------------------------------- */
+/* ----- 1. BACKGROUND SAO BĂNG ----- */
+/* ------------------------------------- */
+.night {
+    position: fixed; top:0; left:0; width: 100vw; height: 100vh;
+    overflow: hidden; z-index: 0;
+}
+.shooting_star {
+    position: absolute; width: 2px; height: 100px;
+    background: linear-gradient(-45deg, rgb(22, 90, 201), rgba(255,255,255,0));
+    border-radius: 999px;
+    filter: drop-shadow(0 0 4px rgb(255, 255, 255));
+    animation: tail 2s ease-in infinite, falling 2s linear infinite;
+    opacity: 0;
+}
+.shooting_star:nth-child(1) { top: 20%; left: 60%; animation-delay: 0s; }
+/* ... (giữ các sao băng khác) ... */
+@keyframes tail {
+    0% { opacity: 0; } 10% { opacity: 1; } 50% { opacity: 1; } 100% { opacity: 0; }
+}
+@keyframes falling {
+    from { transform: translate3d(0,0,0); }
+    to { transform: translate3d(-500px,500px,0); }
+}
+
+/* ------------------------------------- */
+/* ----- 2. MENU CỐ ĐỊNH (FIXED) ----- */
+/* ------------------------------------- */
+.navbar {
+    position: fixed; top: 0; left: 0; width: 180px; height: 100vh;
+    background: var(--bg-light-dark);
+    backdrop-filter: blur(8px);
+    border-right: 2px solid rgba(0,255,255,0.4);
+    display: flex; flex-direction: column; padding-top: 40px;
+    z-index: 999;
+}
+.nav-item {
+    padding: 14px 20px; font-size: 1.1em; color: var(--color-text);
+    cursor: pointer; border-left: 3px solid transparent; transition: 0.25s;
+    font-weight: 600; letter-spacing: 0.5px;
+    text-decoration: none; /* đảm bảo menu item không có gạch chân */
+}
+.nav-item:hover {
+    color: #fff; border-left: 3px solid var(--color-primary);
+    background: rgba(0,255,255,0.08); text-shadow: 0 0 6px var(--color-primary);
+}
+.nav-item.active {
+    color: #fff; border-left: 3px solid var(--color-primary);
+    background: rgba(0,255,255,0.12); text-shadow: 0 0 10px var(--color-primary);
+}
+.nav-item i {margin-right: 10px;}
+
+/* ------------------------------------- */
+/* ----- 3. NỘI DUNG CHÍNH (CV) ----- */
+/* ------------------------------------- */
+.container {
+    margin-left: 200px; /* Bù lại khoảng trống của navbar */
+    padding: 40px;
+    z-index: 1;
+    position: relative;
+    padding-bottom: 80px; /* Đủ khoảng trống cuối trang */
+}
+
+/* Header & Avatar */
+.header-profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 20px;
+    text-shadow: 0 0 5px var(--color-primary);
+}
+.avatar img {
+    width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+    border: 5px solid var(--color-primary);
+    box-shadow: 0 0 15px var(--color-primary);
+    margin-right: 25px;
+}
+.main-info h1 {
+    font-size: 3em; color: #fff; margin-bottom: 5px;
+}
+.main-info .specialize {
+    font-size: 1.5em; color: var(--color-secondary);
+    letter-spacing: 2px;
+}
+.contact-list {
+    margin-top: 15px;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+}
+.contact-list li {
+    font-size: 0.9em;
+    color: var(--color-text);
+}
+.contact-list li span {
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+/* Tiêu đề Section */
+.section-title {
+    color: var(--color-highlight);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-bottom: 3px solid var(--color-highlight);
+    display: inline-block;
+    padding-bottom: 5px;
+    text-shadow: 0 0 5px var(--color-highlight);
+    font-size: 1.8em;
+    margin-top: 50px; /* Tăng khoảng cách giữa các section */
+    padding-top: 10px; /* Cho scroll offset */
+}
+.section-title i {
+    margin-right: 10px;
+    color: var(--color-primary);
+}
+
+/* Bố cục 2 cột cho nội dung */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+@media (min-width: 768px) {
+    .content-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* Khối Kinh nghiệm/Dự án */
+.item-block {
+    margin-bottom: 25px;
+    padding: 15px;
+    border-left: 4px solid var(--color-secondary);
+    background: rgba(0,0,0,0.3);
+    border-radius: 5px;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+}
+.item-block h3 {
+    color: var(--color-primary);
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+.item-block .date-location {
+    font-size: 0.9em;
+    color: var(--color-highlight);
+    margin-bottom: 10px;
+}
+.item-block ul {
+    list-style: none;
+    padding-left: 20px;
+}
+.item-block li {
+    position: relative;
+    margin-bottom: 5px;
+}
+.item-block li:before {
+    content: '\f058'; /* Icon Check Circle */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--color-highlight);
+    position: absolute;
+    left: -20px;
+    top: 2px;
+}
+.item-block p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* Kỹ năng (Progress Bars) */
+.skill-item {
+    margin-bottom: 15px;
+}
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+}
+.skill-bar-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    height: 10px;
+}
+.skill-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--color-secondary), var(--color-primary));
+    border-radius: 5px;
+    transition: width 1.5s ease-out;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+    width: 0%; 
+}
+
+/* Scrollbar Style cho body */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+body::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+body::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+    box-shadow: 0 0 5px var(--color-primary);
+}
+
+</style>
+</head>
+<body>
+
+<div class="night">
+    <div class="shooting_star"></div>
+    <div class="shooting_star"></div>
+    <div class="shooting_star"></div>
+    <div class="shooting_star"></div>
+    <div class="shooting_star"></div>
+</div>
+
+<div class="navbar">
+    <a class="nav-item" href="#profile-summary" data-id="profile-summary"><i class="fas fa-satellite-dish"></i> DATA LOG</a>
+    <a class="nav-item" href="#expertise-level" data-id="expertise-level"><i class="fas fa-shield-alt"></i> EXPERTISE</a>
+    <a class="nav-item" href="#projects-exp" data-id="projects-exp"><i class="fas fa-network-wired"></i> PROJECTS</a>
+    <a class="nav-item" href="#education-cert" data-id="education-cert"><i class="fas fa-user-graduate"></i> TRAINING</a>
+    <a class="nav-item" href="#contact-info" data-id="contact-info"><i class="fas fa-id-badge"></i> ACCESS KEY</a>
+</div>
+
+<div class="container">
+    
+    <div class="header-profile">
+        <div class="avatar">
+            <img src="./assets/images/z6724140580796_ee3ed7c40269e896549ce38817f17493.jpg" alt="Ảnh cá nhân">
+        </div>
+        <div class="main-info">
+            <h1>VÕ VĂN MINH THẠNH</h1>
+            <div class="specialize">CYBER SECURITY ARCHITECTURAL TRAINEE</div>
+            <ul class="contact-list">
+                <li><span>DOB:</span> 25/10/2007</li>
+                <li><span>Location:</span> Long An</li>
+                <li><span>University:</span> Đại Học Hùng Vương</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="profile-summary">
+        <h2 class="section-title"><i class="fas fa-terminal"></i> PROFILE SUMMARY & GOALS</h2>
+        <div class="content-grid">
+            <div class="main-content">
+                <div class="item-block" style="border-left: 4px solid var(--color-highlight);">
+                    <h3>TÓM TẮT CHUYÊN MÔN</h3>
+                    <p>Là sinh viên chuyên ngành <strong>An ninh mạng</strong>, tôi có kiến thức nền tảng vững chắc về an toàn hệ thống, bảo mật mạng, và lập trình Python/Bash. Với tư duy phân tích mạnh mẽ và kỹ năng tự học cao, tôi mong muốn tìm kiếm cơ hội thực tập hoặc công việc cấp độ đầu vào để áp dụng lý thuyết vào việc bảo vệ cơ sở hạ tầng thực tế.</p>
+                </div>
+                
+                <div class="item-block">
+                    <h3><i class="fas fa-crosshairs"></i> MỤC TIÊU PHÁT TRIỂN</h3>
+                    <ul>
+                        <li>**Ngắn hạn:** Đạt chứng chỉ CEH và tham gia tích cực vào các dự án PenTest nội bộ.</li>
+                        <li>**Dài hạn:** Trở thành chuyên gia **Threat Hunter/SOC Analyst L2+**, chuyên sâu về phân tích log đa nền tảng (Splunk/ELK) và Ứng phó sự cố (Incident Response).</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="item-block">
+                    <h3><i class="fas fa-glasses"></i> TRIẾT LÝ BẢO MẬT</h3>
+                    <p>Bảo mật là một **cuộc đua không hồi kết**. Tôi tin vào nguyên tắc phòng thủ sâu (Defense in Depth) và việc tiếp cận vấn đề với tư duy của kẻ tấn công (Offensive Mindset) để xây dựng lớp phòng vệ không thể xuyên thủng.</p>
+                </div>
+                <div class="item-block">
+                    <h3><i class="fas fa-cubes"></i> LĨNH VỰC QUAN TÂM</h3>
+                    <ul>
+                        <li>Threat Intelligence & Hunting</li>
+                        <li>Network Forensics</li>
+                        <li>Automated Security Scripting (Python)</li>
+                        <li>Infrastructure as Code (IaC) Security</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="expertise-level">
+        <h2 class="section-title"><i class="fas fa-cogs"></i> SECURITY EXPERTISE LEVEL</h2>
+        <p style="margin-bottom: 20px;">Đánh giá mức độ thành thạo các kỹ năng chuyên môn:</p>
+        
+        <div class="content-grid">
+            <div class="main-content">
+                <h3 style="color: var(--color-primary); margin-bottom: 10px;"><i class="fas fa-desktop"></i> Kỹ năng Kỹ thuật Cốt lõi</h3>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Kiểm thử Xâm nhập (Web/Network)</span> <span>85%</span></div>
+                    <div class="skill-bar-container"><div class="skill-fill" data-level="85"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Network Security (Firewall/VPN/IDS/IPS)</span> <span>90%</span></div>
+                    <div class="skill-bar-container"><div class="skill-fill" data-level="90"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Phân tích Log & Ứng phó Sự cố (IR)</span> <span>75%</span></div>
+                    <div class="skill-bar-container"><div class="skill-fill" data-level="75"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Mã hóa & An toàn Dữ liệu (AES, TLS/SSL)</span> <span>80%</span></div>
+                    <div class="skill-bar-container"><div class="skill-fill" data-level="80"></div></div>
+                </div>
+                <h3 style="color: var(--color-primary); margin-top: 30px; margin-bottom: 10px;"><i class="fas fa-laptop-code"></i> Ngôn ngữ & Scripting</h3>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Python (Automation & Tooling, Scapy)</span> <span>70%</span></div>
+                    <div class="skill-bar-container"><div class="skill-fill" data-level="70"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Bash/PowerShell Scripting (Quản trị hệ thống)</span> <span>65%</span></div>
+                    <div class="skill-bar-container"><div class="skill-fill" data-level="65"></div></div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <h2 class="section-title"><i class="fas fa-tools"></i> CÔNG CỤ & HĐH</h2>
+                <div class="item-block">
+                    <ul>
+                        <li>**PenTest/Vuln:** Nmap, Wireshark, Burp Suite Pro, Metasploit, Nessus.</li>
+                        <li>**Hệ thống:** Kali Linux, Ubuntu Server, Windows Server 2019.</li>
+                        <li>**Mô hình hóa:** MITRE ATT&CK Framework, Kill Chain.</li>
+                        <li>**Log/SIEM:** Cơ bản về Splunk/ELK Stack.</li>
+                    </ul>
+                </div>
+
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i> KIẾN THỨC MẠNG</h2>
+                <div class="item-block">
+                    <ul>
+                        <li>Thành thạo mô hình **OSI & TCP/IP**.</li>
+                        <li>Triển khai và cấu hình **VLAN, Subnetting, Routing**.</li>
+                        <li>Hiểu sâu về các giao thức: DNS, HTTP/S, SSH, ICMP.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="projects-exp">
+        <h2 class="section-title"><i class="fas fa-satellite-dish"></i> KINH NGHIỆM THỰC TẾ & DỰ ÁN</h2>
+        <div class="item-block">
+            <h3>Thực tập Hỗ trợ An ninh mạng</h3>
+            <div class="date-location">Dự kiến 06/2026 - 10/2026 | FPT Software</div>
+            <ul>
+                <li>Theo dõi, phân loại và xử lý các cảnh báo từ hệ thống **IDS/IPS**.</li>
+                <li>Thực hiện đánh giá lỗ hổng định kỳ (Vulnerability Assessment) trên các máy chủ nội bộ.</li>
+                <li>Viết tài liệu và hướng dẫn về các biện pháp bảo mật cơ bản cho người dùng cuối.</li>
+            </ul>
+        </div>
+        <div class="content-grid">
+            <div class="main-content">
+                <div class="item-block">
+                    <h3>Project: Xây dựng môi trường Cyber Range/Lab (Red & Blue Team)</h3>
+                    <div class="date-location">Cá nhân/Trường học - 2025</div>
+                    <ul>
+                        <li>Thiết lập môi trường ảo hóa với các máy ảo **Windows Server (Target), Kali Linux (Attacker), và Security Onion (Defender/Monitoring)**.</li>
+                        <li>Thực hiện các kịch bản tấn công (Red Team) như Lateral Movement, Privilege Escalation.</li>
+                        <li>Phân tích và đối phó (Blue Team) bằng cách giám sát log và rule trong Security Onion/Snort.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sidebar-content">
+                <div class="item-block">
+                    <h3>Dự án: Bảo mật Ứng dụng Web (WebSec)</h3>
+                    <div class="date-location">Project học tập</div>
+                    <ul>
+                        <li>Xây dựng một website thử nghiệm và thực hiện PenTest dựa trên **OWASP Top 10**.</li>
+                        <li>Áp dụng các biện pháp phòng ngừa XSS và SQL Injection ở tầng mã nguồn.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="education-cert">
+        <h2 class="section-title"><i class="fas fa-certificate"></i> CHỨNG CHỈ VÀ ĐÀO TẠO</h2>
+        
+        <div class="content-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="item-block">
+                <h3>Đại Học Hùng Vương - Chuyên ngành An ninh mạng</h3>
+                <div class="date-location">8/2025 – Hiện tại</div>
+                <p>Nghiên cứu chuyên sâu: An toàn hệ thống thông tin, Bảo mật mạng, Quản trị hệ thống Linux, Mã hóa và An toàn dữ liệu.</p>
+            </div>
+            <div class="item-block">
+                <h3>Certified Ethical Hacker (CEH)</h3>
+                <div class="date-location">Mục tiêu: 30/12/2025</div>
+                <p>Đang chuẩn bị chuyên sâu về 5 giai đoạn của Ethical Hacking, bao gồm Footprinting, Scanning, Enumeration, Exploitation.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-running"></i> HOẠT ĐỘNG & SỞ THÍCH</h2>
+        <div class="item-block">
+            <ul>
+                <li>**CTF & Wargames:** Thường xuyên tham gia các nền tảng Hack The Box, TryHackMe để rèn luyện kỹ năng thực chiến (hands-on skills).</li>
+                <li>**Cộng đồng:** Thành viên tích cực của các diễn đàn và cộng đồng Bảo mật Việt Nam.</li>
+                <li>**Nghiên cứu:** Phân tích các mã độc (Malware Analysis) đơn giản trong môi trường sandbox.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="contact-info">
+        <h2 class="section-title"><i class="fas fa-id-card"></i> THÔNG TIN LIÊN LẠC & XÃ HỘI</h2>
+        <div class="item-block">
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin-bottom: 10px;"><i class="fas fa-phone-alt" style="color: var(--color-primary); margin-right: 10px;"></i> **Phone:** 0394650748</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-envelope" style="color: var(--color-primary); margin-right: 10px;"></i> **Email:** <a href="mailto:vovanminhthanh.07qc1021@gmail.com" style="color: var(--color-text);">vovanminhthanh.07qc1021@gmail.com</a></li>
+                <li style="margin-bottom: 10px;"><i class="fab fa-linkedin" style="color: var(--color-primary); margin-right: 10px;"></i> **LinkedIn:** <a href="#" style="color: var(--color-text);">[link LinkedIn]</a></li>
+                <li style="margin-bottom: 10px;"><i class="fab fa-facebook" style="color: var(--color-primary); margin-right: 10px;"></i> **Facebook:** <a href="https://www.facebook.com/minhthanh25207/?locale=vi_VN" style="color: var(--color-text);">minhthanh25207</a></li>
+            </ul>
+        </div>
+        <h2 class="section-title"><i class="fas fa-globe"></i> NGÔN NGỮ</h2>
+        <div class="item-block">
+            <ul>
+                <li>Tiếng Việt: Bản ngữ</li>
+                <li>Tiếng Anh: Trung cấp (Có khả năng đọc hiểu tài liệu chuyên ngành tốt).</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+function activateSkills() {
+    // Kích hoạt animation Progress Bar 
+    const skillFills = document.querySelectorAll('#expertise-level .skill-fill');
+    
+    skillFills.forEach(fill => {
+        // Reset animation
+        fill.style.transition = 'none';
+        fill.style.width = '0%';
+    });
+
+    // Chạy lại animation sau một khoảng ngắn
+    setTimeout(() => {
+        skillFills.forEach(fill => {
+            const level = fill.getAttribute('data-level');
+            fill.style.transition = 'width 1.5s ease-out';
+            fill.style.width = level + '%';
+        });
+    }, 100); 
+}
+
+function handleNavigation() {
+    const sections = document.querySelectorAll('.container > div[id]');
+    const navItems = document.querySelectorAll('.nav-item');
+    const scrollPosition = window.scrollY + 150; // Offset cho thanh tiêu đề
+
+    // Logic Active Nav Item khi cuộn
+    sections.forEach(section => {
+        if (section.offsetTop <= scrollPosition && section.offsetTop + section.offsetHeight > scrollPosition) {
+            const id = section.getAttribute('id');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-id') === id) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Kích hoạt thanh kỹ năng khi cuộn đến
+            if (id === 'expertise-level') {
+                activateSkills();
+            }
+        }
+    });
+}
+
+// Thêm Event Listeners
+document.addEventListener('DOMContentLoaded', () => {
+    // Kích hoạt Progress Bar khi trang load (chỉ cần chạy 1 lần)
+    activateSkills();
+
+    // Thêm event cuộn để tự động active menu
+    window.addEventListener('scroll', handleNavigation);
+    
+    // Xử lý click cho thanh menu (scroll mượt)
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                // Cuộn mượt đến vị trí
+                window.scrollTo({
+                    top: targetElement.offsetTop - 50, // Trừ bớt 50px để tiêu đề không bị che
+                    behavior: 'smooth'
+                });
+            }
+            // Active menu ngay lập tức khi click
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Active mục đầu tiên khi tải trang
+    document.querySelector('.nav-item').classList.add('active');
+});
+</script>
+</body>
+</html>
